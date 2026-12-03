@@ -95,7 +95,7 @@ export default {
         // Edge cache: story pages are the byte-critical surface; cache per URL + version.
         const version = await cacheVersion(env);
         const cache = caches.default;
-        const cacheKey = new Request(url.origin + path + '?v=4-' + version, { method: 'GET' });
+        const cacheKey = new Request(url.origin + path + '?v=5-' + version, { method: 'GET' });
         const hit = await cache.match(cacheKey);
         if (hit) return hit;
         const story = await env.DB.prepare(`SELECT s.*, c.name AS category_name, a.name AS author_name FROM stories s LEFT JOIN categories c ON c.id=s.category_id LEFT JOIN authors a ON a.id=s.author_id WHERE s.slug=? AND s.status='published'`).bind(slug).first();
