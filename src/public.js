@@ -108,9 +108,18 @@ button,a,input,select,textarea{touch-action:manipulation}
 .skip-link:focus{top:12px}
 .wrap{width:calc(100% - 48px);max-width:1120px;margin-left:auto;margin-right:auto}
 .site-header{background:var(--white);border-bottom:1px solid var(--line)}
-.utilbar{border-bottom:1px solid var(--line);background:var(--paper)}
-.util-in{display:flex;justify-content:flex-end;width:calc(100% - 48px);max-width:1120px;margin-left:auto;margin-right:auto;padding-top:6px;padding-bottom:6px}
-@media(max-width:480px){.util-in{width:calc(100% - 30px)}}
+.menu-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:2px;background:var(--white);color:var(--ink);cursor:pointer}
+.menu-btn:hover{border-color:var(--accent);color:var(--accent)}
+.menu-btn:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.menu-panel{border-bottom:1px solid var(--line);background:var(--paper)}
+.menu-panel[hidden]{display:none}
+.menu-in{width:calc(100% - 48px);max-width:1120px;margin-left:auto;margin-right:auto;padding:6px 0 14px}
+.menu-nav a{display:block;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink);font:600 13px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.menu-nav a:hover{color:var(--accent);text-decoration:none}
+.menu-foot{display:flex;align-items:center;justify-content:space-between;padding-top:12px}
+.menu-label{font:600 13px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:760px){.site-in.head-in{flex-direction:row;align-items:center;padding:0;gap:28px}}
+@media(max-width:480px){.menu-in{width:calc(100% - 30px)}}
 .site-in{display:flex;align-items:center;justify-content:space-between;gap:28px;width:calc(100% - 48px);max-width:1120px;min-height:82px;margin-left:auto;margin-right:auto}
 .logo{display:flex;flex-direction:column;gap:3px;flex:none;color:var(--ink);font:700 23px/1 Georgia,"Times New Roman",serif;letter-spacing:.17em;white-space:nowrap}
 .logo small{color:var(--muted);font:650 8px/1.5 system-ui,sans-serif;letter-spacing:.16em}
@@ -241,8 +250,8 @@ ${THEME_CSS}
 export function siteShell(cfg, title, body, slots, globals) {
   const brand = brandName(cfg);
   const tagline = siteTagline(cfg);
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fcfbf9">${THEME_HEAD}<title>${esc(title)} · ${esc(brand)}</title><meta name="robots" content="noindex,follow"><meta name="51ccd9502d035bffcc4a157dc0b065c25e4328eb" content="51ccd9502d035bffcc4a157dc0b065c25e4328eb"><link rel="stylesheet" href="/assets/site.css?v=6"></head><body>` +
-    `<a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="site-in"><a class="logo" href="/" aria-label="${esc(brand)} home"><span>${esc(brand)}</span><small>AN INDEPENDENT FICTION JOURNAL</small></a><nav class="main" aria-label="Primary navigation"><a href="/stories/">Stories</a><a href="/categories/">Categories</a><a href="/meet-people/">Meet People</a><a href="/call-me/">Call Me</a><a href="/search/">Search</a></nav></div></header><div class="utilbar"><div class="util-in">${THEME_BUTTON}</div></div>` +
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fcfbf9">${THEME_HEAD}<title>${esc(title)} · ${esc(brand)}</title><meta name="robots" content="noindex,follow"><meta name="51ccd9502d035bffcc4a157dc0b065c25e4328eb" content="51ccd9502d035bffcc4a157dc0b065c25e4328eb"><link rel="stylesheet" href="/assets/site.css?v=7"></head><body>` +
+    `<a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="site-in head-in"><a class="logo" href="/" aria-label="${esc(brand)} home"><span>${esc(brand)}</span><small>AN INDEPENDENT FICTION JOURNAL</small></a><button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button></div></header><div class="menu-panel" id="site-menu" hidden><div class="menu-in"><nav class="menu-nav" aria-label="Menu"><a href="/stories/">Stories</a><a href="/categories/">Categories</a><a href="/meet-people/">Meet People</a><a href="/call-me/">Call Me</a><a href="/search/">Search</a></nav><div class="menu-foot"><span class="menu-label">Theme</span>${THEME_BUTTON}</div></div></div>` +
     `<main id="main" class="wrap">${body}</main>` +
     `<footer class="site"><div class="wrap"><strong>${esc(brand)}</strong><br>${esc(tagline)}<br>Adults 18+ only · <a href="/18-plus/">Age notice</a> · Privacy · Terms · Content policy<br>Sponsored sections are advertising provided by our partners.</div></footer>` +
     slotHtml(slots && slots['H-STICKY'] ? slots['H-STICKY'] : (slots || {})['MP05-STICKY'] || (slots || {})['CM05-STICKY'] || (slots || {})['L-STICKY']) +
@@ -344,7 +353,7 @@ export async function callPage(env, cfg, slots, globals) {
 export function ageGatePage(cfg, next) {
   const safeNext = typeof next === 'string' && next.startsWith('/') && !next.startsWith('//') ? next : '/';
   const brand = brandName(cfg);
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fcfbf9">${THEME_HEAD}<title>18+ · ${esc(brand)}</title><meta name="51ccd9502d035bffcc4a157dc0b065c25e4328eb" content="51ccd9502d035bffcc4a157dc0b065c25e4328eb"><link rel="stylesheet" href="/assets/site.css?v=6"></head><body><main class="gate"><div class="gate-tools">${THEME_BUTTON}</div><p class="logo"><span>${esc(brand)}</span><small>AN INDEPENDENT FICTION JOURNAL</small></p><p class="eyebrow">AN ADULT READING EXPERIENCE</p><h1>${esc(ageGateTitle(cfg))}</h1><p>${esc(cfg.age_gate_copy || 'This website contains adult-oriented fictional content and is intended exclusively for adults aged 18 or older.')}</p><form method="post" action="/18-plus/"><input type="hidden" name="next" value="${esc(safeNext)}"><button class="btn" type="submit">I am 18 or older — Enter</button></form><a class="exit" href="https://www.google.com" rel="noopener noreferrer">I am under 18 — Leave</a><p class="meta" style="margin-top:20px">By continuing, you confirm that you meet the applicable age requirement. Privacy · Terms · Content policy.</p></main></body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fcfbf9">${THEME_HEAD}<title>18+ · ${esc(brand)}</title><meta name="51ccd9502d035bffcc4a157dc0b065c25e4328eb" content="51ccd9502d035bffcc4a157dc0b065c25e4328eb"><link rel="stylesheet" href="/assets/site.css?v=7"></head><body><main class="gate"><div class="gate-tools">${THEME_BUTTON}</div><p class="logo"><span>${esc(brand)}</span><small>AN INDEPENDENT FICTION JOURNAL</small></p><p class="eyebrow">AN ADULT READING EXPERIENCE</p><h1>${esc(ageGateTitle(cfg))}</h1><p>${esc(cfg.age_gate_copy || 'This website contains adult-oriented fictional content and is intended exclusively for adults aged 18 or older.')}</p><form method="post" action="/18-plus/"><input type="hidden" name="next" value="${esc(safeNext)}"><button class="btn" type="submit">I am 18 or older — Enter</button></form><a class="exit" href="https://www.google.com" rel="noopener noreferrer">I am under 18 — Leave</a><p class="meta" style="margin-top:20px">By continuing, you confirm that you meet the applicable age requirement. Privacy · Terms · Content policy.</p></main></body></html>`;
 }
 
 export function hasAgeCookie(request) {
