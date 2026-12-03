@@ -25,7 +25,8 @@ export default {
     try {
       if (path === '/assets/site.css') return new Response(SITE_CSS, { headers: { 'Content-Type': 'text/css; charset=utf-8', 'Cache-Control': 'public, max-age=31536000, immutable', 'X-Content-Type-Options': 'nosniff' } });
       if (path === '/robots.txt') return new Response('User-agent: *\nDisallow: /\n', { headers: { 'Content-Type': 'text/plain' } });
-      if (path === '/favicon.ico') return new Response(null, { status: 204 });
+      const FAVICON_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><style>.a{fill:#782633}.bd{fill:#FCFBF9;stroke:#782633}@media (prefers-color-scheme:dark){.a{fill:#d18b96}.bd{fill:#211f1d;stroke:#d18b96}}</style><rect class="bd" x="2" y="2" width="60" height="60" rx="9" stroke-width="2.5"/><text class="a" x="32" y="46" font-family="Georgia,Times New Roman,serif" font-size="40" text-anchor="middle">A</text></svg>';
+      if (path === '/favicon.svg' || path === '/favicon.ico') return new Response(FAVICON_SVG, { headers: { 'content-type': 'image/svg+xml; charset=utf-8', 'cache-control': 'public, max-age=604800, immutable' } });
             if (path === '/51ccd9502d035bffcc4a.txt') return new Response('51ccd9502d035bffcc4a157dc0b065c25e4328eb', { headers: { 'Content-Type': 'text/plain' } });
       if (path.startsWith('/go/')) return await goRedirect(env, decodeURIComponent(path.slice(4).replace(/\/$/, '')), request);
       if (path.startsWith('/admin')) return await handleAdmin(request, env, path.replace(/\/$/, '') || '/admin');
@@ -95,7 +96,7 @@ export default {
         // Edge cache: story pages are the byte-critical surface; cache per URL + version.
         const version = await cacheVersion(env);
         const cache = caches.default;
-        const cacheKey = new Request(url.origin + path + '?v=7-' + version, { method: 'GET' });
+        const cacheKey = new Request(url.origin + path + '?v=8-' + version, { method: 'GET' });
         const hit = await cache.match(cacheKey);
         if (hit) return hit;
         const story = await env.DB.prepare(`SELECT s.*, c.name AS category_name, a.name AS author_name FROM stories s LEFT JOIN categories c ON c.id=s.category_id LEFT JOIN authors a ON a.id=s.author_id WHERE s.slug=? AND s.status='published'`).bind(slug).first();
