@@ -1,0 +1,15 @@
+# AFTERWORD: worker renamed from velvet on 2026-12-03 (Karn) so the URL matches the brand.
+# D1/KV resource names stay velvet-db / VELVET_CONFIG (internal plumbing, same data).
+name = "afterword"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "velvet-db"
+database_id = "__D1_ID__"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "__KV_ID__"
